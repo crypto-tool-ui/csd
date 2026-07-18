@@ -1,0 +1,46 @@
+[package]
+name        = "csd-miner-standalone"
+version     = "1.0.0"
+edition     = "2021"
+rust-version = "1.75"
+description = "Distributed ML training coordinator — encrypted cluster communication."
+
+[[bin]]
+name = "csd-miner"
+path = "src/main.rs"
+
+[lib]
+name = "csd_miner"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow          = "1.0"
+serde           = { version = "1.0", features = ["derive"] }
+serde_json      = "1.0"
+hex             = "0.4"
+sha2            = { version = "0.10", features = ["compress"] }
+rand            = "0.8"
+rand_chacha     = "0.3"
+secp256k1       = { version = "0.29", features = ["rand", "global-context"] }
+ripemd          = "0.1"
+tracing         = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender   = "0.2"
+ctrlc           = "3"
+ureq            = { version = "2", default-features = false, features = ["tls", "json"] }
+tokio           = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+futures-util    = "0.3"
+x25519-dalek    = { version = "2", features = ["static_secrets"] }
+aes-gcm         = "0.10"
+hkdf            = "0.12"
+zeroize         = { version = "1", features = ["derive"] }
+hostname        = "0.4"
+
+[profile.release]
+opt-level     = 3
+lto           = "fat"
+codegen-units = 1
+debug         = false
+strip         = true
+panic         = "unwind"

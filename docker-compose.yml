@@ -1,0 +1,33 @@
+# Docker Compose for csd-miner-standalone
+# Usage:
+#   1. cp .env.example .env  (edit with your values)
+#   2. docker compose up -d
+#   3. docker compose logs -f
+
+services:
+  miner:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    # Pass-through env vars (override .env file)
+    environment:
+      - CSD_ADDRESS=${CSD_ADDRESS}
+      - CSD_E2E_PUBKEY=${CSD_E2E_PUBKEY}
+      - CSD_POOL_URL=${CSD_POOL_URL:-wss://pool.computesubstrate.org:443}
+      - CSD_WORKER=${CSD_WORKER:-docker-rig}
+      - CSD_BACKEND=${CSD_BACKEND:-auto}
+      - CSD_THREADS=${CSD_THREADS:-}
+      - CSD_E2E_ENABLED=${CSD_E2E_ENABLED:-true}
+    # GPU passthrough (uncomment for NVIDIA)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
